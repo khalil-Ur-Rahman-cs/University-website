@@ -187,7 +187,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
   const snapshot = [
     { label: "Faculty members", value: dept.facultyMembers.length },
     { label: "Programs", value: dept.programs.length },
-    { label: "Upcoming events", value: CST_EVENTS.length },
+    { label: "Academic activities", value: CST_EVENTS.length },
   ];
 
   return (
@@ -237,12 +237,12 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
       <section className="relative isolate min-h-[540px] overflow-hidden bg-pine-deep text-white md:min-h-[620px]">
         <Image
-          src="/uos/department-cst/building-academic-block.avif"
-          alt="Academic Block A, Department of Computer and Software Technology"
+          src="/uos/DCST%20hero.png"
+          alt="Department of Computer and Software Technology, University of Swat"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[64%_48%]"
+          className="object-cover object-[64%_54%]"
         />
         <div
           aria-hidden="true"
@@ -493,53 +493,57 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
           className="mb-8"
         />
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CST_PROGRAMS.map((program, index) => (
-            <Reveal
+            <motion.article
               key={program.name}
-              delay={Math.min(index * 0.04, 0.2)}
-              className="h-full"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.48, delay: Math.min(index * 0.055, 0.28), ease: EASE }}
+              whileHover={{ y: -6, scale: 1.012 }}
+              className="group relative flex h-full min-h-[220px] flex-col overflow-hidden rounded-lg border border-pine/10 bg-white p-5 shadow-[0_10px_28px_-24px_rgba(62,20,24,0.38)] transition-[border-color,box-shadow] duration-300 hover:border-oxblood/30 hover:shadow-[0_20px_38px_-24px_rgba(62,20,24,0.42)]"
             >
-              <article className="flex h-full flex-col rounded-[1.35rem] border border-pine/10 bg-white p-6">
-                <p className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.14em] text-oxblood">
-                  <span>{program.level}</span>
-                  <span aria-hidden="true" className="text-cst-muted/50">
-                    •
-                  </span>
-                  <span className="normal-case tracking-normal text-cst-muted">
-                    {program.meta}
-                  </span>
-                </p>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#6e1a24_0%,#d4b56a_100%)] transition-transform duration-500 group-hover:scale-x-100"
+              />
 
-                <h3 className="mt-3 font-display text-2xl font-semibold text-pine">
-                  {program.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-cst-muted">
-                  {program.summary}
-                </p>
+              <p className="flex flex-wrap items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-oxblood">
+                <span>{program.level}</span>
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-antique-gold" />
+                <span className="normal-case font-medium tracking-normal text-cst-muted">
+                  {program.meta}
+                </span>
+              </p>
 
-                <ul className="mt-4 space-y-1.5 text-sm text-pine">
-                  {program.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-2">
-                      <ChevronRight
-                        aria-hidden="true"
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-antique-gold"
-                      />
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
+              <h3 className="mt-3 font-heading text-lg font-semibold leading-snug text-pine transition-colors duration-300 group-hover:text-oxblood">
+                {program.name}
+              </h3>
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-cst-muted">
+                {program.summary}
+              </p>
 
-                <Link
-                  href={`/programs/${slugifyProgramName(program.name)}`}
-                  className="mt-auto inline-flex pt-5 text-sm font-semibold text-oxblood transition-colors hover:text-oxblood-bright"
-                >
-                  {program.level === "Doctoral"
-                    ? "Browse programs →"
-                    : "Open full program details →"}
-                </Link>
-              </article>
-            </Reveal>
+              <ul className="mt-3 grid gap-1 text-xs text-pine">
+                {program.highlights.slice(0, 3).map((highlight) => (
+                  <li key={highlight} className="flex gap-2">
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-antique-gold transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                    <span className="leading-relaxed">{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={`/programs/${slugifyProgramName(program.name)}`}
+                className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-oxblood transition-colors hover:text-oxblood-bright"
+              >
+                {program.level === "Doctoral" ? "Browse program" : "View program details"}
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </motion.article>
           ))}
         </div>
 
@@ -643,114 +647,120 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
             }
           />
           <p className="mt-4 max-w-2xl text-cst-muted">
-            Mentors and researchers shaping the department — open a portrait for
-            interests, publications and contact details.
+            Mentors and researchers supporting academic growth, professional development and
+            research across the department’s computing disciplines.
           </p>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
-            {orderedFaculty.map((member, index) => {
-              const featured = index === 0;
-              const focus = member.researchInterests?.[0] ?? member.title;
+          {hod && (
+            <Reveal className="mt-8" delay={0.08}>
+              <Link
+                href={`/faculty/${dept.id}/${slugifyFacultyName(hod.name)}`}
+                className="group relative grid overflow-hidden rounded-xl border border-oxblood/20 bg-[#fffdf8] shadow-[0_20px_44px_-30px_rgba(62,20,24,0.48)] transition duration-500 hover:-translate-y-1 hover:border-oxblood/45 hover:shadow-[0_28px_56px_-28px_rgba(62,20,24,0.42)] md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 z-20 h-[3px] bg-[linear-gradient(90deg,#6e1a24_0%,#d4b56a_100%)]"
+                />
+                <div className="relative aspect-[4/3] overflow-hidden bg-pine md:aspect-auto md:min-h-[280px]">
+                  {hod.image ? (
+                    <Image
+                      src={hod.image}
+                      alt={hod.name}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 360px"
+                      className="object-cover object-[center_18%] transition duration-700 group-hover:scale-[1.035]"
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center bg-[linear-gradient(145deg,#f2e7d7,#dccab4)] font-heading text-5xl text-oxblood/70">
+                      {hod.name.charAt(0)}
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(6,26,20,0.34)_100%)]" />
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-oxblood px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white shadow-lg backdrop-blur-sm">
+                    Head of Department
+                  </span>
+                </div>
+
+                <div className="relative flex flex-col justify-center p-6 md:p-8 lg:px-10 lg:py-8">
+                  <span aria-hidden="true" className="absolute right-8 top-8 h-12 w-12 rounded-full border border-antique-gold/30" />
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-oxblood">
+                    Department leadership
+                  </p>
+                  <h3 className="mt-2 max-w-[20ch] font-heading text-2xl font-semibold leading-tight text-pine md:text-3xl">
+                    {hod.name}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-cst-muted">{hod.title}</p>
+
+                  {hod.researchInterests && hod.researchInterests.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {hod.researchInterests.slice(0, 4).map((interest) => (
+                        <span
+                          key={interest}
+                          className="rounded-full border border-pine/10 bg-pine/[0.04] px-3 py-1.5 text-[0.68rem] text-pine/75 transition-colors group-hover:border-oxblood/15"
+                        >
+                          {interest}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-oxblood transition-all duration-300 group-hover:gap-3">
+                    View leadership profile
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          )}
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {orderedFaculty.filter((member) => member.name !== hod?.name).map((member, index) => {
               const profileHref = `/faculty/${dept.id}/${slugifyFacultyName(member.name)}`;
 
               return (
                 <Reveal
                   key={member.name}
-                  delay={Math.min(index * 0.04, 0.24)}
+                  delay={Math.min(0.08 + index * 0.045, 0.35)}
                   className="h-full"
                 >
                   <Link
                     href={profileHref}
-                    className={cn(
-                      "group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border bg-[#fffdf8] shadow-[0_18px_40px_-30px_rgba(62,20,24,0.45)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_26px_48px_-24px_rgba(62,20,24,0.4)]",
-                      featured
-                        ? "border-oxblood/30 hover:border-oxblood/55 lg:grid lg:grid-cols-[15.5rem_1fr] lg:items-stretch"
-                        : "border-pine/10 hover:border-oxblood/35"
-                    )}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-pine/10 bg-[#fffdf8] shadow-[0_12px_28px_-24px_rgba(62,20,24,0.45)] transition duration-300 hover:-translate-y-1 hover:border-oxblood/35 hover:shadow-[0_18px_34px_-24px_rgba(62,20,24,0.38)]"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[linear-gradient(90deg,#6e1a24_0%,#d4b56a_100%)]"
+                      className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#6e1a24_0%,#d4b56a_100%)] transition-transform duration-500 group-hover:scale-x-100"
                     />
 
-                    <div
-                      className={cn(
-                        "relative w-full overflow-hidden bg-[linear-gradient(145deg,#e8ddcd,#d9c9b4)]",
-                        featured
-                          ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[19rem]"
-                          : "aspect-[5/4]"
-                      )}
-                    >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[linear-gradient(145deg,#e8ddcd,#d9c9b4)]">
                       {member.image ? (
                         <Image
                           src={member.image}
                           alt={member.name}
                           fill
-                          sizes={
-                            featured
-                              ? "(max-width: 1024px) 100vw, 248px"
-                              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          }
-                          className="object-cover object-[center_16%] transition duration-700 group-hover:scale-[1.04]"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover object-[center_16%] transition duration-700 group-hover:scale-[1.055]"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#f2e7d7,#dccab4)] font-display text-4xl text-oxblood/70">
+                        <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#f2e7d7,#dccab4)] font-heading text-4xl text-oxblood/70">
                           {member.name.charAt(0)}
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(6,26,20,0.2)_100%)]" />
-                      {featured && (
-                        <span className="absolute left-4 top-4 rounded-full bg-oxblood px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white shadow-sm">
-                          Head of Department
-                        </span>
-                      )}
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(6,26,20,0.22)_100%)]" />
                     </div>
 
-                    <div className={cn("flex flex-1 flex-col p-5", featured && "lg:p-7")}>
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="rounded-full border border-oxblood/15 bg-oxblood/[0.06] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-oxblood">
-                          {focus}
-                        </span>
-                        <span className="font-display text-[0.78rem] font-semibold text-oxblood/35">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-                      <h3
-                        className={cn(
-                          "mt-3 font-display text-[1.3rem] font-semibold leading-[1.15] text-pine",
-                          featured && "lg:text-[1.7rem]"
-                        )}
-                      >
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="font-heading text-lg font-semibold leading-snug text-pine transition-colors duration-300 group-hover:text-oxblood">
                         {member.name}
                       </h3>
-                      <p className="mt-1.5 text-[0.8rem] leading-[1.5] text-cst-muted">
+                      <p className="mt-1.5 line-clamp-2 text-[0.68rem] font-semibold uppercase leading-relaxed tracking-[0.1em] text-oxblood">
                         {member.title}
                       </p>
 
-                      {featured && member.biography?.[0] && (
-                        <p className="mt-3 line-clamp-3 text-[0.9rem] leading-[1.6] text-cst-muted">
-                          {member.biography.join(" ")}
-                        </p>
-                      )}
-
-                      {featured &&
-                        member.researchInterests &&
-                        member.researchInterests.length > 0 && (
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {member.researchInterests.slice(0, 3).map((interest) => (
-                              <span
-                                key={interest}
-                                className="rounded-full border border-pine/10 bg-pine/[0.04] px-2.5 py-1 text-[0.66rem] leading-[1.2] text-pine/70"
-                              >
-                                {interest}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.78rem] font-semibold tracking-[0.03em] text-oxblood transition-all duration-300 group-hover:gap-2.5">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.78rem] font-semibold text-oxblood transition-all duration-300 group-hover:gap-2.5">
                         View profile
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </span>
                     </div>
                   </Link>
@@ -764,8 +774,8 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
       <section id="events" className={cn(SECTION_SCROLL, "py-14")}>
         <div className={CONTAINER}>
           <SectionHeading
-            eyebrow="Department Events"
-            title="Seminars, workshops & activities"
+            eyebrow="Department activities"
+            title="Academic seminars, workshops and events"
             className="mb-8"
             action={
               <Link
@@ -811,8 +821,8 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
       <section id="news" className={cn(SECTION_SCROLL, CONTAINER, "py-14")}>
         <SectionHeading
-          eyebrow="Department News"
-          title="Notices & updates"
+          eyebrow="Department announcements"
+          title="Latest notices and updates"
           className="mb-8"
           action={
             <Link
@@ -843,8 +853,8 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
       <section id="careers" className={cn(SECTION_SCROLL, CONTAINER, "py-14")}>
         <SectionHeading
-          eyebrow="Outcomes & admissions"
-          title="Careers and entry guidance"
+          eyebrow="Academic outcomes"
+          title="Career pathways and admission guidance"
         />
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -966,7 +976,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
       <CstGallerySection />
 
       <section id="contact" className={cn(SECTION_SCROLL, CONTAINER, "py-14")}>
-        <SectionHeading eyebrow="Contact" title="Department office" />
+        <SectionHeading eyebrow="Department contact" title="Administrative office" />
 
         <Reveal className="mt-8">
           <div className="grid gap-6 rounded-[1.5rem] border border-pine/10 bg-white p-7 md:grid-cols-2 md:p-9">

@@ -20,8 +20,11 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
-const CST_HEADING = "Department moments";
-const CST_VIEW_ALL = { label: "View All", href: "/gallery" };
+const CST_HEADING = "Department gallery";
+const CST_VIEW_ALL = {
+  label: "View gallery",
+  href: "/gallery/computer-software-technology",
+};
 const CST_IMAGES = CST_GALLERY.map((item) => ({
   src: item.image,
   alt: item.caption,

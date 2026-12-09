@@ -1678,75 +1678,22 @@ header {
 .high-contrast .nav-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(240, 168, 166, 0.65);
 }
-/* CS&ST department page — typography mirrors swat-portal-two.vercel.app */
+/* CS&ST department page — use the same typography as the home page. */
 .cst-page {
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  font-size: 1.015rem;
-  line-height: 1.7;
+  font-family: var(--font-sans) !important;
+  font-size: var(--text-base);
+  line-height: 1.65;
 }
 
 .cst-page :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-display);
+  font-family: var(--font-heading) !important;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.15;
   text-wrap: balance;
 }
 
-.cst-page :is(p, li, dd, td, summary, label) {
-  line-height: revert-layer;
-}
-
-.cst-page p {
-  text-wrap: pretty;
-}
-
 .cst-page .eyebrow {
-  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-}
-
-/* Keywords carried over from search results (see SearchHighlight) */
-.uos-search-highlight {
-  background: color-mix(in srgb, var(--gold) 35%, transparent);
-  color: inherit;
-  padding: 0 0.1em;
-  border-radius: 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.high-contrast .uos-search-highlight {
-  background: color-mix(in srgb, var(--gold) 55%, transparent);
-  outline: 1px solid var(--gold);
-}
-
-/* Keywords carried over from search results (see SearchHighlight) */
-.uos-search-highlight {
-  background: color-mix(in srgb, var(--gold) 35%, transparent);
-  color: inherit;
-  padding: 0 0.1em;
-  border-radius: 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-.high-contrast .uos-search-highlight {
-  background: color-mix(in srgb, var(--gold) 55%, transparent);
-  outline: 1px solid var(--gold);
+  font-family: var(--font-sans) !important;
 }

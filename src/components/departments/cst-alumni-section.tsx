@@ -37,7 +37,7 @@ export const CstAlumniSection = () => {
       <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "Alumni")}
-          title={t(language, "Our Alumni")}
+          title={t(language, "Alumni community")}
           action={{ label: t(language, "Discover More Alumni"), href: "/alumni" }}
           actionClassName="glass-button-outline border-brand/35"
           className="mb-10 lg:mb-14"

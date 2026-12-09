@@ -47,7 +47,7 @@ export const CST_TABS = [
 ] as const;
 
 export const CST_HERO_DESCRIPTION =
-  "Accredited computing programs at Main Campus, Charbagh, preparing graduates for industry, academia and the region's digital economy.";
+  "The Department of Computer and Software Technology offers accredited undergraduate, graduate and doctoral pathways focused on computing, research and professional practice.";
 
 export const CST_ACCREDITATIONS = [
   "NCEAC — BS Computer Science",
@@ -56,7 +56,7 @@ export const CST_ACCREDITATIONS = [
 ];
 
 export const CST_MESSAGE =
-  "Welcome to the Department of Computer and Software Technology at Main Campus, Charbagh. We prepare skilled graduates for industry and academia through accredited BS, MS and PhD pathways, a growing research culture in networks, AI, data science, software engineering and cybersecurity, and strong faculty mentoring. I invite prospective students to explore our programs and join a community committed to quality computing education with relevance.";
+  "The Department of Computer and Software Technology at the University of Swat provides rigorous academic preparation in computer science and information technology. Through accredited degree programs, applied laboratories, research supervision and active faculty mentorship, the department equips students with the analytical, technical and professional competencies required in academia, industry and public service. Our academic community remains committed to inclusive learning, responsible innovation and sustained contribution to the region’s digital development.";
 
 export const CST_PROGRAMS: CstProgramDetail[] = [
   {
@@ -64,207 +64,161 @@ export const CST_PROGRAMS: CstProgramDetail[] = [
     level: "Undergraduate",
     meta: "4 years · 8 semesters",
     summary:
-      "Produces high-quality computer scientists with a broad vision, strong social values, and balanced exposure to humanities, ethics and communication alongside core computing.",
-    highlights: [
-      "Core computing + supporting mathematics",
-      "Final-year project culture",
-      "NCEAC-accredited pathway",
-    ],
+      "A comprehensive computing degree integrating algorithms, software development, mathematics, research methods and professional ethics.",
+    highlights: ["Computing foundations and mathematics", "Practical project experience", "NCEAC-accredited program"],
   },
   {
     name: "BS Software Engineering",
     level: "Undergraduate",
     meta: "4 years · 8 semesters",
     summary:
-      "Focuses on software process, design, quality and industry-ready engineering practice for building reliable systems.",
-    highlights: [
-      "Software lifecycle focus",
-      "Team project work",
-      "NCEAC-accredited pathway",
-    ],
+      "A disciplined program in software requirements, architecture, quality assurance, project management and professional engineering practice.",
+    highlights: ["Software lifecycle and architecture", "Team-based development", "NCEAC-accredited program"],
   },
   {
     name: "BS Information Technology",
     level: "Undergraduate",
     meta: "4 years · 8 semesters",
     summary:
-      "Builds applied IT professionals for systems, networks, databases and enterprise technology roles.",
-    highlights: [
-      "Applied IT skills",
-      "Systems & networks",
-      "NCEAC-accredited pathway",
-    ],
+      "An applied technology degree covering information systems, networking, databases, cybersecurity and enterprise solutions.",
+    highlights: ["Systems and network administration", "Database and information systems", "NCEAC-accredited program"],
   },
   {
     name: "BS Artificial Intelligence",
     level: "Undergraduate",
     meta: "4 years · 8 semesters",
     summary:
-      "Gives in-depth knowledge to transform complex scenarios into actionable decisions using knowledge, vision, language and large datasets to enhance human capabilities.",
-    highlights: [
-      "Machine learning & neural networks",
-      "NLP, vision and symbolic computation",
-      "Ethics and social-responsibility coursework",
-      "Long-term projects in agriculture, health, governance and education",
-    ],
+      "An advanced undergraduate curriculum emphasizing machine learning, intelligent systems, natural language processing and computer vision.",
+    highlights: ["Machine learning and neural networks", "Language and vision applications", "Responsible artificial intelligence"],
   },
   {
     name: "BS Data Science",
     level: "Undergraduate",
     meta: "4 years · 8 semesters",
     summary:
-      "Dual emphasis on statistics and computer science with foundational training in statistical and mathematical aspects of data analysis.",
-    highlights: [
-      "Algorithms & data structures",
-      "Data management & machine learning",
-      "Career preparation for data analysis roles",
-    ],
+      "A data-focused program combining statistics, computation, machine learning, data engineering and ethical decision-making.",
+    highlights: ["Statistical and computational analysis", "Data management and visualization", "Applied machine learning"],
   },
   {
     name: "MS Computer Science",
     level: "Graduate",
     meta: "2 years",
     summary:
-      "Advanced study and research training coordinated through the department MS office for specialization in computing research themes.",
-    highlights: [
-      "Research methods",
-      "Specialization tracks",
-      "Thesis / project options",
-    ],
+      "Advanced study and supervised research for students seeking specialization, scholarly development or academic careers.",
+    highlights: ["Advanced computing coursework", "Research methodology", "Thesis or approved project"],
   },
   {
     name: "PhD in Computer Science",
     level: "Doctoral",
-    meta: "As per HEC / university rules",
+    meta: "As per HEC and university rules",
     summary:
-      "Doctoral research pathway supported by HEC-approved supervisors in areas such as data science, networks and computing systems.",
-    highlights: [
-      "Supervised research",
-      "Publication expectations",
-      "National research linkages",
-    ],
+      "A doctoral research pathway supporting original inquiry under approved faculty supervision and university regulations.",
+    highlights: ["Original scholarly research", "Faculty supervision", "Research publication and defense"],
   },
 ];
 
 export const CST_EVENTS: CstEvent[] = [
   {
-    category: "Competition",
-    title: "Hackathon: Code for the Valley",
-    date: "20 Nov 2026 · 9:00 AM",
-    venue: "CS Lab Complex",
+    category: "Academic activity",
+    title: "Computing Innovation Competition",
+    date: "20 November 2026 · 9:00 AM",
+    venue: "Department Computing Laboratories",
     description:
-      "Student teams prototype AI/IT solutions for education, civic services and local enterprise needs in Swat.",
+      "A competitive student activity for presenting practical computing projects addressing educational, organizational and community needs.",
   },
   {
-    category: "Seminar",
-    title: "Seminar: Wireless Networks & Emerging Systems",
-    date: "28 Nov 2026 · 11:00 AM",
-    venue: "Seminar Hall A",
+    category: "Technical seminar",
+    title: "Wireless Networks and Emerging Systems",
+    date: "28 November 2026 · 11:00 AM",
+    venue: "Department Seminar Hall",
     description:
-      "Faculty-led session connecting wireless networking research with practical campus and regional use-cases.",
+      "A faculty-led seminar examining current research and practical applications in wireless communications and networked systems.",
   },
   {
-    category: "Colloquium",
-    title: "MS Research Colloquium",
-    date: "05 Dec 2026 · 2:00 PM",
+    category: "Graduate colloquium",
+    title: "Postgraduate Research Colloquium",
+    date: "05 December 2026 · 2:00 PM",
     venue: "Department Seminar Room",
     description:
-      "Graduate scholars present work-in-progress in data science, software engineering and networks.",
+      "A presentation forum where postgraduate students discuss research progress in software systems, data science and computer networks.",
   },
   {
-    category: "Talk",
-    title: "Alumni Tech Talk: From DC&ST to Industry",
-    date: "12 Dec 2026 · 3:00 PM",
-    venue: "Online + Campus",
+    category: "Professional talk",
+    title: "Careers in Computing and Information Technology",
+    date: "12 December 2026 · 3:00 PM",
+    venue: "Department Auditorium",
     description:
-      "Graduates share career paths in software, data and public-sector IT roles.",
+      "An industry and alumni-focused session offering perspectives on graduate employability, professional development and career pathways.",
   },
 ];
 
 export const CST_NOTICES: CstNotice[] = [
   {
-    month: "Nov 2026",
-    title: "BS Artificial Intelligence pathway highlighted for incoming applicants",
+    month: "November 2026",
+    title: "BS Artificial Intelligence admissions information",
     description:
-      "Department continues promoting the AI program curriculum covering ML, NLP, vision and socially responsible AI applications.",
+      "Prospective students may review the BS Artificial Intelligence curriculum, eligibility requirements and admission schedule through the university admissions section.",
   },
   {
-    month: "Oct 2026",
-    title: "NCEAC accreditation milestone for CS, IT and SE programs",
+    month: "October 2026",
+    title: "NCEAC accreditation status",
     description:
-      "Department celebrates national accreditation recognition for core undergraduate computing programs.",
+      "The BS Computer Science, BS Information Technology and BS Software Engineering programs are listed with NCEAC accreditation for the approved intakes.",
   },
   {
-    month: "Sep 2026",
-    title: "Board of Studies materials updated for program schemes",
+    month: "September 2026",
+    title: "Academic curriculum updates",
     description:
-      "Students and faculty can review updated curriculum references for CS, IT and Software Engineering.",
+      "The department maintains updated curriculum and Board of Studies references for undergraduate and postgraduate computing programs.",
   },
 ];
 
 export const CST_GALLERY: CstGalleryItem[] = [
-  {
-    image: "/uos/department-cst/lab-programming.avif",
-    caption: "Programming & software engineering lab",
-  },
-  {
-    image: "/uos/department-cst/lab-network.avif",
-    caption: "Networking and systems lab",
-  },
-  {
-    image: "/uos/department-cst/lab-project.avif",
-    caption: "Student computing project studio",
-  },
-  {
-    image: "/uos/department-cst/building-academic-block.avif",
-    caption: "Academic Block A — Computing department building",
-  },
-  {
-    image: "/uos/department-cst/hero-campus.jpg",
-    caption: "Main Campus academic buildings, Charbagh",
-  },
-  {
-    image: "/uos/department-cst/faculty-group.jpg",
-    caption: "Computing faculty academic engagement",
-  },
+  { image: "/uos/department-cst/lab-programming.avif", caption: "Programming and software engineering laboratory" },
+  { image: "/uos/department-cst/lab-network.avif", caption: "Networking and communication systems laboratory" },
+  { image: "/uos/department-cst/lab-project.avif", caption: "Student computing project laboratory" },
+  { image: "/uos/department-cst/building-academic-block.avif", caption: "Academic facilities at Main Campus" },
+  { image: "/uos/department-cst/hero-campus.jpg", caption: "University of Swat, Charbagh campus" },
+  { image: "/uos/department-cst/faculty-group.jpg", caption: "Department faculty and academic activities" },
+  { image: "/uos/department-cst/department-activity-1.jpeg", caption: "University campus view at sunrise" },
+  { image: "/uos/department-cst/department-activity-2.jpeg", caption: "University academic block at sunset" },
 ];
 
 export const CST_ALUMNI: CstAlumniStory[] = [
   {
     name: "Syed Syab Ahmad Shah",
-    role: "Founder, MenteE · BS Software Engineering, 2020–24",
+    role: "Founder · BS Software Engineering, 2020–24",
     company: "MenteE",
     quote:
-      "At MenteE we build AI for Humanity — open research, reproducible methods and useful systems, published as we go.",
+      "Applied computing education provided a strong foundation for developing responsible artificial intelligence solutions and leading a technology venture.",
     image: "/alumni/syab-linkedin.jpg",
   },
   {
     name: "Mahboob Iqbal",
-    role: "Full MERN Stack Developer · BS Software Engineering, 2020–24",
-    company: "Visiting Lecturer, University of Swat",
+    role: "MERN Stack Developer · Visiting Lecturer",
+    company: "University of Swat",
     quote:
-      "Visiting lecturer at the University of Swat and a full MERN stack developer, mentoring students in modern web engineering.",
+      "Professional growth in software development and academic teaching has reinforced the importance of continuous learning and practical student mentorship.",
     image: "/alumni/mahboob.jpg",
   },
   {
     name: "Khalil Ur Rahman",
-    role: "Full-Stack Developer · BS Software Engineering, 2021–25",
-    company: "Visiting Lecturer, University of Swat",
+    role: "Full-Stack Developer · Visiting Lecturer",
+    company: "University of Swat",
     quote:
-      "Visiting lecturer at the University of Swat and a full-stack developer contributing to teaching and student projects.",
+      "Industry-oriented project experience and university teaching continue to shape a professional career in modern software engineering.",
     image: "/alumni/khalil.jpg",
   },
 ];
 
 export const CST_LINKAGES = [
-  "National research and accreditation linkages through HEC / NCEAC frameworks",
-  "International academic exposure via faculty postdocs and overseas graduate training (Korea, Portugal, Thailand, Malaysia)",
-  "Regional industry and public-sector placement pathways for computing graduates (demo listings)",
+  "Academic alignment with HEC, NCEAC and national higher-education frameworks",
+  "International research exposure through faculty qualifications and scholarly partnerships",
+  "Professional preparation for employment in software, data, networking and public-sector information systems",
 ];
 
 export const CST_CONTACT = {
   phone: "+92-946-613082",
-  hours: "Mon–Fri, 9:00 AM – 3:00 PM",
-  officialUrl:
-    "https://uswat.edu.pk/department-of-computer-and-software-technology/",
+  hours: "Monday to Friday · 9:00 AM–3:00 PM",
+  officialUrl: "https://uswat.edu.pk/department-of-computer-and-software-technology/",
 };
